@@ -9,7 +9,7 @@
 <meta name="description" content="Le Parrainage MIAGE crée des liens durables entre les étudiants de L1 et leurs aînés de L3. Édition 2026-2027.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@400;500;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{% static 'parrainage/css/style.css' %}">
 </head>
 <body>
@@ -62,9 +62,35 @@
 {% include 'parrainage/_messages.html' %}
 <!-- ===================== HERO ===================== -->
 <section id="hero" style="position: relative; margin-top: -76px; padding-top: 76px; overflow: hidden; --sx: 50%; --sy: 40%; --tx: 0deg; --ty: 0deg">
-  <div aria-hidden="true" class="px-grain" style="position: absolute; inset: 0; pointer-events: none; opacity: 0.8"></div>
-  <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: radial-gradient(560px circle at var(--sx) var(--sy), rgba(91,155,255,0.22), rgba(4,9,23,0) 65%)"></div>
-  <div aria-hidden="true" style="position: absolute; width: 760px; height: 760px; right: -220px; top: -160px; border-radius: 50%; background: radial-gradient(circle, rgba(1,47,107,0.95) 0%, rgba(4,9,23,0) 68%); pointer-events: none"></div>
+  <div aria-hidden="true" class="px-grain" style="position: absolute; inset: 0; pointer-events: none; opacity: 0.55"></div>
+  <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: radial-gradient(560px circle at var(--sx) var(--sy), rgba(91,155,255,0.20), rgba(4,9,23,0) 65%)"></div>
+
+  <!-- Décor papier découpé : collines et sapins en couches (parallaxe souris) -->
+  <div aria-hidden="true" class="paper-scene">
+    <div class="paper-layer" data-depth="5" style="height: 62%">
+      <svg viewBox="0 0 1440 420" preserveAspectRatio="none">
+        <path d="M0 250 L150 165 L300 235 L450 140 L610 225 L770 150 L930 230 L1090 155 L1250 225 L1440 160 L1440 420 L0 420 Z" fill="#1B5A96"/>
+        <path d="M170 214 l22 -44 22 44 Z M690 200 l26 -52 26 52 Z M1180 206 l24 -48 24 48 Z" fill="#14477F"/>
+      </svg>
+    </div>
+    <div class="paper-layer" data-depth="12" style="height: 52%">
+      <svg viewBox="0 0 1440 420" preserveAspectRatio="none">
+        <path d="M0 300 L130 240 L270 298 L420 232 L570 300 L730 240 L890 302 L1050 244 L1210 300 L1440 238 L1440 420 L0 420 Z" fill="#14477F"/>
+        <path d="M300 288 l24 -48 24 48 Z M760 292 l26 -52 26 52 Z M1120 292 l22 -44 22 44 Z" fill="#0B2A56"/>
+      </svg>
+    </div>
+    <div class="paper-layer" data-depth="22" style="height: 40%">
+      <svg viewBox="0 0 1440 420" preserveAspectRatio="none">
+        <path d="M0 352 L160 306 L320 354 L500 300 L680 352 L860 304 L1040 354 L1220 308 L1440 352 L1440 420 L0 420 Z" fill="#0B2A56"/>
+        <path d="M420 350 l20 -38 20 38 Z M980 352 l22 -40 22 40 Z" fill="#0A1838"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Stickers déplaçables -->
+  <span class="sticker" data-sticker style="top: 15%; right: 6%; transform: rotate(7deg)">projets/</span>
+  <span class="sticker blue" data-sticker style="top: 54%; left: 3%; transform: rotate(-6deg)">accueil.exe</span>
+  <span class="sticker cream" data-sticker style="bottom: 20%; right: 15%; transform: rotate(4deg)">★ promo 2026</span>
 
   <div style="position: relative; max-width: 1240px; margin: 0 auto; padding: clamp(56px, 8vw, 120px) 24px 56px; display: flex; flex-wrap: wrap; align-items: center; gap: 48px">
     <div style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
@@ -151,7 +177,12 @@
     <p style="margin: 0; max-width: 36ch; color: #A9B8D6; font-size: 18px">3 questions rapides pour voir ton profil. Le vrai questionnaire t’attend juste après la connexion.</p>
   </div>
 
-  <div class="rv" style="position: relative; overflow: hidden; border-radius: 36px; background: #0A1430; border: 1px solid rgba(255,255,255,0.10); padding: clamp(24px, 4vw, 48px)">
+  <div class="os-window os-dark rv" style="position: relative; overflow: hidden">
+    <div class="os-bar">
+      <div class="os-dots"><i></i><i></i><i></i></div>
+      <div class="os-title">~/parrainage/mini-jeu.exe</div>
+    </div>
+    <div style="padding: clamp(24px, 4vw, 48px)">
 
     <!-- Phase 1 : questions -->
     <div id="phase-quiz" style="display: flex; flex-direction: column; gap: 28px">
@@ -235,6 +266,7 @@
         <p style="margin: 0; font-size: 14px; color: #A9B8D6">Pour le fun : ce résultat n'influence pas le vrai match, choisi à partir du questionnaire officiel.</p>
       </div>
     </div>
+    </div>
   </div>
 </section>
 
@@ -316,5 +348,91 @@
 
 <script src="{% static 'parrainage/js/common.js' %}"></script>
 <script src="{% static 'parrainage/js/landing.js' %}"></script>
+<script>
+/* =========================================================
+   Décor néo-brutaliste : parallaxe + stickers déplaçables
+   ========================================================= */
+(function () {
+  'use strict';
+  var reduce = window.PM && window.PM.reduceMotion;
+
+  /* --- 1. Parallaxe du décor papier découpé --- */
+  var hero = document.getElementById('hero');
+  var layers = hero ? hero.querySelectorAll('.paper-layer') : [];
+  if (hero && layers.length && !reduce) {
+    var raf = null;
+    hero.addEventListener('pointermove', function (e) {
+      if (raf) return;
+      raf = requestAnimationFrame(function () {
+        raf = null;
+        var r = hero.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - 0.5;
+        var y = (e.clientY - r.top) / r.height - 0.5;
+        layers.forEach(function (l) {
+          var d = parseFloat(l.dataset.depth || '10');
+          l.style.transform = 'translate3d(' + (x * d) + 'px,' + (y * d * 0.6) + 'px,0)';
+        });
+      });
+    }, { passive: true });
+  }
+
+  /* --- 2. Stickers déplaçables (souris + tactile) --- */
+  document.querySelectorAll('[data-sticker]').forEach(function (el) {
+    var startX = 0, startY = 0, baseX = 0, baseY = 0, actif = false;
+
+    function origine() {
+      var m = /translate3?d?\(([-\d.]+)px,\s*([-\d.]+)px/.exec(el.style.transform || '');
+      return m ? [parseFloat(m[1]), parseFloat(m[2])] : [0, 0];
+    }
+
+    function debut(e) {
+      actif = true;
+      el.classList.add('dragging');
+      var p = e.touches ? e.touches[0] : e;
+      startX = p.clientX; startY = p.clientY;
+      var o = origine(); baseX = o[0]; baseY = o[1];
+      e.preventDefault();
+    }
+    function bouge(e) {
+      if (!actif) return;
+      var p = e.touches ? e.touches[0] : e;
+      el.style.transform = 'translate3d(' + (baseX + p.clientX - startX) + 'px,' +
+                           (baseY + p.clientY - startY) + 'px,0) rotate(3deg)';
+    }
+    function fin() {
+      if (!actif) return;
+      actif = false;
+      el.classList.remove('dragging');
+    }
+
+    el.addEventListener('mousedown', debut);
+    el.addEventListener('touchstart', debut, { passive: false });
+    window.addEventListener('mousemove', bouge);
+    window.addEventListener('touchmove', bouge, { passive: false });
+    window.addEventListener('mouseup', fin);
+    window.addEventListener('touchend', fin);
+  });
+
+  /* --- 3. Confettis de célébration --- */
+  window.PM.confettis = function (conteneur, nombre) {
+    if (!conteneur || reduce) return;
+    var couleurs = ['#FFB547', '#5B9BFF', '#F54E00', '#F4F5ED', '#FFCF85'];
+    for (var i = 0; i < (nombre || 28); i++) {
+      var c = document.createElement('i');
+      c.className = 'cf';
+      c.style.left = Math.random() * 100 + '%';
+      c.style.background = couleurs[Math.floor(Math.random() * couleurs.length)];
+      c.style.width = (6 + Math.random() * 8) + 'px';
+      c.style.height = (9 + Math.random() * 9) + 'px';
+      c.style.animation = 'cf-fall ' + (1.8 + Math.random() * 1.6) + 's ease-in forwards';
+      c.style.animationDelay = (Math.random() * 0.5) + 's';
+      conteneur.appendChild(c);
+      (function (noeud) {
+        setTimeout(function () { noeud.remove(); }, 4200);
+      })(c);
+    }
+  };
+})();
+</script>
 </body>
 </html>
