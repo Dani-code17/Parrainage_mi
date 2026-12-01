@@ -107,6 +107,33 @@
                 <span id="lx-pw-msg" class="field-msg"></span>
               </div>
 
+              <div class="px-stack" style="gap: 8px">
+                <span style="font-weight: 800; font-size: 14.5px">Je suis <span aria-hidden="true" style="color: var(--amber-ink)">*</span></span>
+                <div class="choix-sexe" role="radiogroup" aria-label="Sexe" aria-required="true">
+                  <label class="choix-sexe__opt">
+                    <input type="radio" name="sexe" value="G" required
+                           {% if form.sexe.value == 'G' %}checked{% endif %}>
+                    <span class="choix-sexe__face">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="14" r="6"/><path d="M20 4l-6 6"/><path d="M15 4h5v5"/></svg>
+                      Masculin
+                    </span>
+                  </label>
+                  <label class="choix-sexe__opt">
+                    <input type="radio" name="sexe" value="F" required
+                           {% if form.sexe.value == 'F' %}checked{% endif %}>
+                    <span class="choix-sexe__face">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M12 15v6"/><path d="M9 18h6"/></svg>
+                      Féminin
+                    </span>
+                  </label>
+                </div>
+                {% if form.sexe.errors %}
+                <span class="field-msg" style="color: var(--danger)">{{ form.sexe.errors|striptags }}</span>
+                {% else %}
+                <span class="field-msg">Obligatoire — il sert au calcul de compatibilité.</span>
+                {% endif %}
+              </div>
+
               <button type="submit" id="submit-btn" class="px-btn btn-primary" aria-busy="false" style="font-size: 18px; height: 58px">
                 <span id="submit-loader" class="a-loader" hidden aria-hidden="true" style="width: 20px; height: 20px; border-radius: 50%; border: 2.5px solid rgba(5,8,15,.25); border-top-color: #05080F"></span>
                 <span id="submit-label">Se connecter</span>

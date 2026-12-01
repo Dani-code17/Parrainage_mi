@@ -12,7 +12,6 @@ from .identifiants import creer_comptes, exporter_csv, generer_mot_de_passe
 from .models import (
     Etudiant, ReponseQuestionnaire, DemandeForcage, ParametreEvenement
 )
-from .prenoms import deduire_sexe
 
 
 class ImporterCsvActionForm(ActionForm):
@@ -64,11 +63,13 @@ def importer_liste_blanche(modeladmin, request, queryset):
             ignores += 1
             continue
 
+        # Le sexe n'est plus déduit : l'étudiant le déclarera à sa connexion.
+        # Une colonne « sexe » dans le CSV reste acceptée si l'équipe la connaît.
         if sexe not in ['F', 'G']:
-            sexe = deduire_sexe(prenom)
+            sexe = ''
         Etudiant.objects.create(
             nom=nom, prenom=prenom, email=email, niveau=niveau,
-            groupe=groupe, sexe=sexe, sexe_deduit=bool(sexe),
+            groupe=groupe, sexe=sexe, sexe_deduit=False,
         )
         crees += 1
 

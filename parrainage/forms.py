@@ -212,7 +212,12 @@ class QuestionnaireForm(VerrouillageMixin, forms.Form):
 
 
 class ConnexionForm(forms.Form):
-    """Connexion par identifiant court (« k.tanoh »)."""
+    """Connexion par identifiant court (« k.tanoh »), avec déclaration du sexe.
+
+    Le sexe est **obligatoire** : c'est lui qui sert au bonus mixte du
+    matching. Plutôt que de le deviner depuis le prénom (source d'erreurs),
+    chaque étudiant le déclare lui-même à sa première connexion.
+    """
 
     identifiant = forms.CharField(
         label="Identifiant",
@@ -231,9 +236,26 @@ class ConnexionForm(forms.Form):
             'autocomplete': 'current-password',
         }),
     )
+    sexe = forms.ChoiceField(
+        label="Je suis…",
+        choices=[('', '— Choisis —'), ('G', 'Masculin'), ('F', 'Féminin')],
+        required=True,
+        error_messages={
+            'required': "Indique ton sexe : il sert au calcul de compatibilité.",
+            'invalid_choice': "Choisis Masculin ou Féminin.",
+        },
+        widget=forms.RadioSelect(attrs={'class': 'choix-sexe'}),
+    )
 
     def clean_identifiant(self):
         return (self.cleaned_data.get('identifiant') or '').strip()
+
+    def clean_sexe(self):
+        sexe = self.cleaned_data.get('sexe')
+        if sexe not in ('F', 'G'):
+            raise forms.ValidationError(
+                "Choisis Masculin ou Féminin pour continuer.")
+        return sexe
 
 
 class PhotoForm(forms.ModelForm):

@@ -9,7 +9,7 @@ from parrainage.models import ParametreEvenement
 # 30 jours — continuent de servir l'ancienne version aux visiteurs.
 #
 # Format libre, mais dated pour s'y retrouver : 2026-12-01e, 2026-12-02a…
-VERSION_STATIQUE = '2026-12-02a'
+VERSION_STATIQUE = '2026-12-02b'
 
 
 def event_phase(request):

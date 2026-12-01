@@ -1409,3 +1409,95 @@ h1, h2, h3, h4 {
   border-color: var(--ink);
 }
 .theme-toggle__ico { display: block; font-size: 18px; }
+
+/* =========================================================
+   CHOIX DU SEXE (page de connexion)
+   Deux grandes cartes cliquables, obligatoires.
+   ========================================================= */
+.choix-sexe {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.choix-sexe__opt {
+  position: relative;
+  display: block;
+  cursor: pointer;
+  margin: 0;
+}
+.choix-sexe__opt input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.choix-sexe__face {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 12px;
+  border: 2px solid var(--ink);
+  border-radius: var(--r-btn);
+  background: var(--cream);
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 15.5px;
+  box-shadow: 3px 3px 0 var(--ink);
+  transition: transform .16s var(--spring), box-shadow .16s var(--spring),
+              background .16s ease, color .16s ease;
+}
+.choix-sexe__opt:hover .choix-sexe__face {
+  transform: translate(-1px, -2px);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+.choix-sexe__opt input:checked + .choix-sexe__face {
+  background: var(--amber);
+  box-shadow: 0 4px 0 var(--amber-deep), 3px 3px 0 var(--ink);
+  transform: translate(1px, 1px);
+}
+.choix-sexe__opt input:focus-visible + .choix-sexe__face {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+@media (max-width: 420px) {
+  .choix-sexe { grid-template-columns: 1fr; }
+}
+
+/* =========================================================
+   RIDEAU DE RÉVÉLATION (décompte 3-2-1)
+   ========================================================= */
+#rideau {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: var(--navy);
+  color: #FFFFFF;
+  padding: 24px;
+}
+#rideau[hidden] { display: none !important; }
+.rideau__intro {
+  margin: 0 0 18px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+.rideau__compte {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(90px, 22vw, 210px);
+  line-height: 1;
+  color: var(--amber);
+  text-shadow: 0 0 60px rgba(255, 181, 71, .55);
+}
+.rideau__hint {
+  margin: 14px 0 0;
+  font-size: 16px;
+  color: var(--text-muted);
+}

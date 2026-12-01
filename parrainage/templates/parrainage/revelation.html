@@ -178,6 +178,16 @@
 
 <div class="rev-scene" id="scene">
 
+  {# ---------------- Rideau d'ouverture : décompte 3-2-1 ---------------- #}
+  <div id="rideau" hidden aria-hidden="true">
+    <p class="rideau__intro">Parrainage MIAGE · Révélation</p>
+    <div class="rideau__compte" id="rideau-compte">3</div>
+    <p class="rideau__hint">Préparez-vous…</p>
+    <button type="button" class="px-btn btn-outline btn-sm" id="rideau-passer" style="margin-top: 22px">
+      Passer l’introduction
+    </button>
+  </div>
+
   {# ---------------- Écran d'accueil ---------------- #}
   <div id="accueil">
     <div class="a-pop" style="font-size: 68px">🎉</div>
@@ -280,6 +290,9 @@
 {% block scripts %}
 <script>
 (function () {
+    /* Respect du réglage « réduire les animations » du système */
+    const reduce = !!(window.PM && window.PM.reduceMotion);
+
     const accueil = document.getElementById('accueil');
     const final = document.getElementById('final');
     const cartes = Array.from(document.querySelectorAll('.carte-scene'));
@@ -342,7 +355,61 @@
     function suivant() { afficher(index + 1); }
     function precedent() { if (index > 0) afficher(index - 1, true); }
 
-    btnCommencer.addEventListener('click', () => afficher(0));
+    /* ---------- Rideau d'ouverture 3-2-1 ---------- */
+    const rideau = document.getElementById('rideau');
+    const rideauCompte = document.getElementById('rideau-compte');
+    const rideauPasser = document.getElementById('rideau-passer');
+    var rideauMinuteries = [];
+
+    function viderRideau() {
+        rideauMinuteries.forEach(clearTimeout);
+        rideauMinuteries = [];
+    }
+
+    function passerRideau() {
+        viderRideau();
+        if (rideau) rideau.hidden = true;
+        afficher(0);
+    }
+
+    function lancerRideau() {
+        // Mouvement réduit : on va droit au premier binôme
+        if (!rideau || reduce) { afficher(0); return; }
+
+        accueil.hidden = true;
+        final.hidden = true;
+        cartes.forEach(c => { c.hidden = true; });
+        commandes.hidden = true;
+        rideau.hidden = false;
+
+        var n = 3;
+        rideauCompte.textContent = n;
+        rideauCompte.classList.remove('a-pop');
+        void rideauCompte.offsetWidth;
+        rideauCompte.classList.add('a-pop');
+
+        var decompte = setInterval(function () {
+            n -= 1;
+            if (n > 0) {
+                rideauCompte.textContent = n;
+                rideauCompte.classList.remove('a-pop');
+                void rideauCompte.offsetWidth;
+                rideauCompte.classList.add('a-pop');
+            } else {
+                clearInterval(decompte);
+                rideauCompte.textContent = '🎉';
+                rideauMinuteries.push(setTimeout(passerRideau, 600));
+            }
+        }, 850);
+        rideauMinuteries.push(decompte);
+    }
+
+    if (rideauPasser) rideauPasser.addEventListener('click', (e) => {
+        e.stopPropagation();
+        passerRideau();
+    });
+
+    btnCommencer.addEventListener('click', lancerRideau);
     btnSuivant.addEventListener('click', suivant);
     btnPrecedent.addEventListener('click', precedent);
     btnRevoir.addEventListener('click', () => afficher(0));

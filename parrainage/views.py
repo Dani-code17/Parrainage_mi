@@ -199,7 +199,7 @@ def quiz_view(request):
 
 
 def connexion_view(request):
-    """Connexion par identifiant uniquement."""
+    """Connexion par identifiant, avec déclaration obligatoire du sexe."""
     if request.user.is_authenticated:
         return redirect('dashboard')
 
@@ -208,6 +208,7 @@ def connexion_view(request):
         if form.is_valid():
             saisi = form.cleaned_data['identifiant']
             mdp = form.cleaned_data['mot_de_passe']
+            sexe = form.cleaned_data['sexe']
 
             # Le username du compte est l'identifiant. On tolère une casse
             # différente en retrouvant l'identifiant exact depuis la base.
@@ -222,6 +223,16 @@ def connexion_view(request):
 
             if user is not None and user.is_active:
                 login(request, user)
+
+                # Le sexe déclaré fait foi. On ne le remplace pas à chaque
+                # connexion : l'étudiant le corrige dans son espace s'il
+                # s'est trompé.
+                etudiant = getattr(user, 'etudiant', None)
+                if etudiant is not None and etudiant.sexe != sexe:
+                    etudiant.sexe = sexe
+                    etudiant.sexe_deduit = False
+                    etudiant.save(update_fields=['sexe', 'sexe_deduit'])
+
                 return redirect('dashboard')
             messages.error(request, "Identifiant ou mot de passe incorrect.")
     else:

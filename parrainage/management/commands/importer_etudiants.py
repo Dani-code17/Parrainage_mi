@@ -19,7 +19,6 @@ from django.db import transaction
 
 from parrainage.identifiants import creer_comptes, exporter_csv
 from parrainage.models import Etudiant
-from parrainage.prenoms import deduire_sexe
 
 # ::: Hachage rapide
 # Django hache les mots de passe volontairement lentement (~0,3 s avec PBKDF2
@@ -148,10 +147,11 @@ class Command(BaseCommand):
                         ignores += 1
                         continue
 
-                    sexe = deduire_sexe(prenom)
+                    # Le sexe n'est plus déduit : chaque étudiant le
+                    # déclarera lui-même sur la page de connexion.
                     Etudiant.objects.create(
                         nom=nom, prenom=prenom, email=email, niveau=niveau,
-                        groupe=groupe, sexe=sexe, sexe_deduit=True,
+                        groupe=groupe, sexe='', sexe_deduit=False,
                     )
                     crees += 1
 
@@ -172,8 +172,11 @@ class Command(BaseCommand):
         l1 = Etudiant.objects.filter(niveau='L1').count()
         l3 = Etudiant.objects.filter(niveau='L3').count()
         sans_sexe = Etudiant.objects.filter(sexe='').count()
-        self.stdout.write(f"   En base : {l1} L1, {l3} L3"
-                          + (f", {sans_sexe} sexe(s) à renseigner" if sans_sexe else ""))
+        self.stdout.write(f"   En base : {l1} L1, {l3} L3")
+        if sans_sexe:
+            self.stdout.write(self.style.WARNING(
+                f"   {sans_sexe} étudiant(s) sans sexe : ils le déclareront "
+                "à leur première connexion."))
 
     def _generer_comptes(self, reinitialiser=False):
         etudiants = list(Etudiant.objects.order_by('niveau', 'nom', 'prenom'))

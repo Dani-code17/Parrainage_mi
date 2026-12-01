@@ -34,12 +34,18 @@ class Etudiant(models.Model):
     niveau = models.CharField(max_length=2, choices=Niveau.choices)
     # Groupe d'origine (L1, L3A, L3B) : purement informatif.
     groupe = models.CharField(max_length=10, blank=True, verbose_name="Groupe / classe")
-    # Le sexe peut rester vide si la déduction depuis le prénom a échoué :
-    # dans ce cas il est à corriger dans l'admin.
-    sexe = models.CharField(max_length=1, choices=Sexe.choices, blank=True)
+    # Le sexe est déclaré par l'étudiant lui-même, à sa première connexion.
+    # Il reste vide tant qu'il ne l'a pas confirmé : la connexion le lui
+    # demande avant d'ouvrir quoi que ce soit.
+    sexe = models.CharField(
+        max_length=1, choices=Sexe.choices, blank=True,
+        verbose_name="Sexe",
+        help_text="Déclaré par l'étudiant à sa première connexion.",
+    )
     # Vrai tant que le sexe n'a pas été confirmé par un humain.
+    # Conservé pour compatibilité : plus utilisé pour le matching.
     sexe_deduit = models.BooleanField(
-        default=False, verbose_name="Sexe déduit (à vérifier)",
+        default=False, verbose_name="Sexe déduit (historique)",
     )
     # Photo de profil : recommandée mais non obligatoire.
     photo = models.ImageField(
