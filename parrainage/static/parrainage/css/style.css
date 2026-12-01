@@ -1251,3 +1251,161 @@ h1, h2, h3, h4 {
 @media (max-width: 520px) {
   .sticker:nth-of-type(n+2) { display: none; }
 }
+
+/* =========================================================
+   MODE CLAIR
+   Même structure, mêmes formes : on échange seulement les fonds
+   et les contrastes. Le mode est mémorisé dans le navigateur et
+   suit le réglage du système au premier passage.
+   ========================================================= */
+
+:root[data-theme="clair"] {
+  color-scheme: light;
+
+  /* Fonds */
+  --bg: #F4F5ED;
+  --surface: #FFFFFF;
+  --surface-2: #E9EADF;
+
+  /* Textes */
+  --text: #05111F;
+  --text-soft: #24303F;
+  --text-muted: #3A4657;
+  --text-dim: #5A6675;
+
+  /* Lignes */
+  --line: rgba(5, 8, 15, .16);
+  --paper-line: rgba(5, 8, 15, .18);
+
+  /* Accents : on garde l'ambre et le bleu, mais plus foncés
+     pour rester lisibles sur fond clair */
+  --amber: #E09A16;
+  --amber-light: #F1B84A;
+  --amber-deep: #A96F06;
+  --amber-ink: #6B4404;
+  --blue: #1B4FD8;
+  --blue-ink: #1B4FD8;
+  --blue-deep: #0B2F8F;
+  --danger: #C0392B;
+
+  /* Décor papier découpé : tons clairs, toujours lisibles */
+  --hill-1: #C3DDB2;
+  --hill-2: #AFD09A;
+  --hill-3: #9AC283;
+  --hill-4: #86AD58;
+
+  /* Le grain devient une texture sombre très légère */
+  --grain-dot: rgba(5, 8, 15, .07);
+}
+
+/* --- Ajustements propres au fond clair --- */
+:root[data-theme="clair"] body {
+  background: var(--bg);
+  color: var(--text);
+}
+:root[data-theme="clair"] .px-grain {
+  background-image: radial-gradient(var(--grain-dot) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Le contour de texte était pensé pour un fond sombre */
+:root[data-theme="clair"] .px-outline {
+  color: var(--ink);
+  -webkit-text-stroke: 2px var(--ink);
+}
+
+/* La lueur ambre ne se voit pas sur clair : on la remplace par une ombre douce */
+:root[data-theme="clair"] .px-glow {
+  text-shadow: 0 2px 0 rgba(255, 255, 255, .6), 0 6px 18px rgba(224, 154, 22, .35);
+}
+
+/* Les fenêtres sombres passent en crème */
+:root[data-theme="clair"] .os-window.os-dark {
+  background: var(--cream);
+  color: var(--ink);
+}
+:root[data-theme="clair"] .os-window.os-dark .os-bar {
+  background: var(--cream-2);
+  border-bottom-color: var(--ink);
+}
+:root[data-theme="clair"] .os-window.os-dark .os-title { color: #4A4E3C; }
+:root[data-theme="clair"] .os-window.os-dark .os-dots i { border-color: var(--ink); }
+
+/* Boutons fantômes : ils étaient clairs sur fond sombre */
+:root[data-theme="clair"] .btn-ghost {
+  color: var(--ink);
+  border-color: var(--ink);
+  background: transparent;
+  box-shadow: 3px 3px 0 rgba(5, 8, 15, .35);
+}
+:root[data-theme="clair"] .btn-ghost:hover {
+  color: var(--ink);
+  background: rgba(5, 8, 15, .06);
+  box-shadow: 5px 5px 0 rgba(5, 8, 15, .35);
+}
+
+/* Navigation : la barre sombre devient crème */
+:root[data-theme="clair"] .px-nav {
+  background: var(--cream);
+  border-color: var(--ink);
+}
+:root[data-theme="clair"] .px-nav-link { color: var(--ink); }
+:root[data-theme="clair"] .px-nav-link:hover { color: var(--ink); background: rgba(5, 8, 15, .08); }
+:root[data-theme="clair"] .px-nav-link.actif { color: var(--ink); background: var(--marker); }
+
+/* Le panneau sombre devient un panneau bleu profond, pour garder un contraste */
+:root[data-theme="clair"] .px-panel--dark {
+  background: var(--navy);
+  color: var(--text);
+}
+:root[data-theme="clair"] .px-panel--dark .px-title,
+:root[data-theme="clair"] .px-panel--dark .px-h2,
+:root[data-theme="clair"] .px-panel--dark .px-h3 { color: #FFFFFF; }
+
+/* Stickers */
+:root[data-theme="clair"] .sticker { box-shadow: 3px 3px 0 rgba(5, 8, 15, .45); }
+
+/* Transcription en lecture seule */
+:root[data-theme="clair"] .reponse-figee {
+  background: #FFFDF5;
+  border-left-color: var(--amber-deep);
+  color: var(--ink);
+}
+
+/* Champs de formulaire */
+:root[data-theme="clair"] .lx-input {
+  background: #FFFFFF;
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+/* =========================================================
+   BOUTON DE BASCULE (soleil / lune)
+   ========================================================= */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  padding: 0;
+  cursor: pointer;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 18px;
+  line-height: 1;
+  box-shadow: 3px 3px 0 var(--ink);
+  transition: transform .16s var(--spring), box-shadow .16s var(--spring),
+              background .16s ease, color .16s ease;
+}
+.theme-toggle:hover { transform: translate(-1px, -2px) rotate(-6deg); box-shadow: 5px 5px 0 var(--ink); }
+.theme-toggle:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+:root[data-theme="clair"] .theme-toggle {
+  background: var(--amber);
+  color: var(--ink);
+  border-color: var(--ink);
+}
+.theme-toggle__ico { display: block; font-size: 18px; }

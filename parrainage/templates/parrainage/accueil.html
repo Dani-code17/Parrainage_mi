@@ -54,6 +54,10 @@
       {% else %}
         <a href="{% url 'login' %}" class="px-btn btn-primary btn-sm">Se connecter</a>
       {% endif %}
+      <button type="button" class="theme-toggle" data-theme-toggle
+              aria-label="Changer de thème" title="Mode clair / sombre">
+        <span class="theme-toggle__ico" data-theme-ico aria-hidden="true">☀</span>
+      </button>
     </div>
   </nav>
 </header>

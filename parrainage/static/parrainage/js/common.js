@@ -50,4 +50,57 @@
     var timer = setInterval(tick, 1000);
     tick();
   };
+
+  /* =========================================================
+     Thème clair / sombre
+     Le choix est mémorisé. Sans choix enregistré, on suit le
+     réglage du système pour éviter d'éblouir au premier passage.
+     ========================================================= */
+  var CLE_THEME = 'pm-theme';
+
+  function themeVoulu() {
+    var enregistre = null;
+    try { enregistre = localStorage.getItem(CLE_THEME); } catch (e) {}
+    if (enregistre === 'clair' || enregistre === 'sombre') return enregistre;
+    try {
+      return window.matchMedia('(prefers-color-scheme: light)').matches ? 'clair' : 'sombre';
+    } catch (e) { return 'sombre'; }
+  }
+
+  function appliquerTheme(theme) {
+    var racine = document.documentElement;
+    if (theme === 'clair') racine.setAttribute('data-theme', 'clair');
+    else racine.removeAttribute('data-theme');
+    // L'icône indique ce que le bouton va faire
+    document.querySelectorAll('[data-theme-ico]').forEach(function (ico) {
+      ico.textContent = theme === 'clair' ? '☾' : '☀';
+    });
+    document.querySelectorAll('[data-theme-toggle]').forEach(function (b) {
+      b.setAttribute('aria-label',
+        theme === 'clair' ? 'Passer en mode sombre' : 'Passer en mode clair');
+      b.setAttribute('aria-pressed', theme === 'clair' ? 'true' : 'false');
+    });
+  }
+
+  PM.basculerTheme = function () {
+    var actuel = document.documentElement.getAttribute('data-theme') === 'clair' ? 'clair' : 'sombre';
+    var nouveau = actuel === 'clair' ? 'sombre' : 'clair';
+    try { localStorage.setItem(CLE_THEME, nouveau); } catch (e) {}
+    appliquerTheme(nouveau);
+  };
+
+  PM.appliquerTheme = appliquerTheme;
+
+  // Application immédiate, avant le premier rendu visible
+  appliquerTheme(themeVoulu());
+
+  document.addEventListener('DOMContentLoaded', function () {
+    appliquerTheme(themeVoulu());
+    document.querySelectorAll('[data-theme-toggle]').forEach(function (bouton) {
+      bouton.addEventListener('click', function (e) {
+        e.preventDefault();
+        PM.basculerTheme();
+      });
+    });
+  });
 })();
