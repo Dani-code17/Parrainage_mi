@@ -148,6 +148,20 @@ python manage.py collectstatic --noinput
 gunicorn config.wsgi:application --config gunicorn.conf.py
 ```
 
+## 📋 Toutes les commandes
+
+Le mémo complet est dans **[COMMANDES.md](COMMANDES.md)** : démarrage, mise à
+jour, remise à zéro, identifiants, phases, sauvegardes, dépannage.
+
+```bash
+cd ~/parrainage && source venv/bin/activate   # avant toute commande en ligne
+
+python manage.py remettre_a_zero              # base propre entre deux tests
+python manage.py importer_etudiants --mot-de-passe --export identifiants.csv
+```
+
+---
+
 ## Charte graphique
 
 Les couleurs et les formes sont centralisées en haut de
