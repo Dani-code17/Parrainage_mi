@@ -34,10 +34,11 @@
     </div>
     <div class="px-panel__body" style="text-align: center; display: flex; flex-direction: column; gap: 14px">
       <span style="font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--mute)">Votre point commun le plus marquant</span>
-      <p class="px-quote" style="text-align: left">« {{ entree.indice.2 }} »</p>
+      <p class="px-muted" style="margin: 0; text-align: left; font-size: 15px">{{ entree.indice.question }}</p>
+      <p class="px-quote" style="text-align: left">« {{ entree.indice.reponse }} »</p>
       <div class="px-row" style="justify-content: center; gap: 8px; align-items: baseline; margin-top: auto">
-        <span class="px-score" style="font-size: 48px">{{ entree.indice.1 }}<small>/5</small></span>
-        <span class="px-muted" style="font-size: 15px">réponses communes</span>
+        <span class="px-score" style="font-size: 48px">{{ entree.indice.pct }}<small>%</small></span>
+        <span class="px-muted" style="font-size: 15px">de compatibilité sur cette question</span>
       </div>
     </div>
   </article>
