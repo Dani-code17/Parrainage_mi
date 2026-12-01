@@ -130,8 +130,12 @@
     color: var(--ink);
   }
 
-  @media (max-width: 600px) {
-    .quiz-progression { top: 132px; }
+  @media (max-width: 860px) {
+    .quiz-progression { top: 74px; padding: 12px 14px; border-radius: 16px; }
+    .quiz-navigation { flex-direction: column-reverse; align-items: stretch; }
+    .quiz-navigation .px-btn { width: 100%; justify-content: center; }
+    .quiz-navigation > span { text-align: center; }
+    .option { font-size: 15.5px; padding: 13px; }
   }
 </style>
 {% endblock %}
