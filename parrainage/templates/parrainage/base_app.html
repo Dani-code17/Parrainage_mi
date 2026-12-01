@@ -1,0 +1,29 @@
+{% load static %}<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#040917">
+<title>{% block titre %}Parrainage MIAGE — L1 × L3{% endblock %}</title>
+<meta name="description" content="Le Parrainage MIAGE crée des liens durables entre les étudiants de L1 et leurs aînés de L3. Édition 2026-2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'parrainage/css/style.css' %}">
+{% block styles %}{% endblock %}
+</head>
+<body class="page-app">
+{% include 'parrainage/_scene.html' %}
+{% block nav %}{% include 'parrainage/_nav.html' %}{% endblock %}
+
+<main class="px-main {% block main_class %}{% endblock %}">
+  {% include 'parrainage/_messages.html' %}
+  {% block contenu %}{% endblock %}
+</main>
+
+{% block pied %}{% include 'parrainage/_pied.html' %}{% endblock %}
+
+<script src="{% static 'parrainage/js/common.js' %}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,76 +1,59 @@
+{% extends 'parrainage/base_app.html' %}
 {% load static %}
-<!doctype html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#040917">
-<title>Votre indice — Parrainage MIAGE</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@400;500;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{% static 'parrainage/css/style.css' %}">
-</head>
-<body>
+{% block titre %}Votre indice — Parrainage MIAGE{% endblock %}
 
-<header style="position: sticky; top: 0; z-index: 30; padding: 14px 16px">
-  <nav aria-label="Navigation principale" style="max-width: 1240px; margin: 0 auto; padding: 8px 8px 8px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; background: rgba(10,20,48,0.7); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.10); border-radius: 999px">
-    <a href="{% url 'home' %}" class="px-link" style="display: flex; align-items: center; gap: 10px; color: #FFFFFF; text-decoration: none; font-family: var(--font-display); font-weight: 700; font-size: 15px; min-height: 44px">
-      <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><circle cx="12" cy="16" r="7" fill="none" stroke="#FFB547" stroke-width="2.6"/><circle cx="20" cy="16" r="7" fill="none" stroke="#5B9BFF" stroke-width="2.6"/></svg>
-      Parrainage MIAGE
-    </a>
-    <div style="display: flex; align-items: center; gap: 8px">
-      <a href="{% url 'dashboard' %}" class="px-link px-ghost" style="color: #C9D5EC; text-decoration: none; font-weight: 500; padding: 10px 16px; border-radius: 999px; min-height: 44px; display: inline-flex; align-items: center">Mon espace</a>
-      <form method="post" action="{% url 'logout' %}" style="margin: 0">
-        {% csrf_token %}
-        <button type="submit" class="px-btn px-ghost btn-ghost btn-sm" style="font-size: 15px">Déconnexion</button>
-      </form>
-    </div>
-  </nav>
-</header>
+{% block main_class %}px-main--etroit{% endblock %}
 
-<main style="max-width: 940px; margin: 0 auto; padding: 24px 20px 72px">
-{% include 'parrainage/_messages.html' %}
+{% block contenu %}
+<section class="px-panel a-up" style="text-align: center">
+  <div class="px-panel__bar">
+    <div class="os-dots"><i></i><i></i><i></i></div>
+    <span class="px-panel__file">~/indice/secret.txt</span>
+    <span class="px-tag px-tag--mark" style="margin-left: auto">Chut…</span>
+  </div>
+  <div class="px-panel__body">
+    <span class="px-kicker px-kicker--amber">Les noms restent secrets</span>
+    <h1 class="px-title" style="margin-top: 14px">Ton indice</h1>
+    <p class="px-sub" style="margin-inline: auto">Un point commun, un score… à toi de deviner qui se cache derrière.</p>
+  </div>
+</section>
 
-  <section class="a-up" style="position: relative; overflow: hidden; border-radius: 32px; background: #012F6B; border: 1px solid rgba(255,255,255,0.12); padding: clamp(28px, 4vw, 48px); margin-bottom: 32px; text-align: center">
-    <div aria-hidden="true" class="px-grain" style="position: absolute; inset: 0; opacity: 0.6; pointer-events: none"></div>
-    <div style="position: relative">
-      <p style="margin: 0 0 8px; font-family: var(--font-mono); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #FFCF85">Chut… les noms restent secrets</p>
-      <h1 style="margin: 0; font-family: var(--font-display); font-weight: 900; font-size: clamp(30px, 4.4vw, 52px)">Ton indice</h1>
-    </div>
-  </section>
-
-  {% if indices %}
-  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px">
-    {% for entree in indices %}
-    {% if entree.indice %}
-    <article class="a-up" style="animation-delay: {{ forloop.counter0 }}90ms; border-radius: 28px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.10); padding: 32px 28px; display: flex; flex-direction: column; gap: 18px; text-align: center">
+{% if indices %}
+<div class="px-grid px-grid--2" style="margin-top: 22px">
+  {% for entree in indices %}
+  {% if entree.indice %}
+  <article class="px-panel a-up" style="animation-delay: {{ forloop.counter0 }}90ms">
+    <div class="px-panel__bar">
+      <div class="os-dots"><i></i><i></i><i></i></div>
+      <span class="px-panel__file">indice-{{ forloop.counter }}.txt</span>
       {% if indices|length > 1 %}
-      <span style="align-self: center; padding: 6px 14px; border-radius: 999px; background: #012F6B; color: #FFCF85; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em">Personne {{ forloop.counter }} / {{ indices|length }}</span>
+      <span class="px-tag" style="margin-left: auto">Personne {{ forloop.counter }} / {{ indices|length }}</span>
+      {% else %}
+      <span class="px-tag px-tag--mark" style="margin-left: auto">Ton binôme</span>
       {% endif %}
-      <p style="margin: 0; color: #A9B8D6; font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 700">Votre point commun le plus marquant</p>
-      <p class="px-shine" style="margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(19px, 2.4vw, 24px); line-height: 1.25">« {{ entree.indice.2 }} »</p>
-      <div style="display: flex; align-items: baseline; gap: 6px; justify-content: center; margin-top: auto">
-        <span class="px-glow" style="font-family: var(--font-display); font-weight: 900; font-size: 52px; color: #FFB547">{{ entree.indice.1 }}</span>
-        <span style="color: #A9B8D6; font-size: 18px">/5 · réponse commune</span>
+    </div>
+    <div class="px-panel__body" style="text-align: center; display: flex; flex-direction: column; gap: 14px">
+      <span style="font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--mute)">Votre point commun le plus marquant</span>
+      <p class="px-quote" style="text-align: left">« {{ entree.indice.2 }} »</p>
+      <div class="px-row" style="justify-content: center; gap: 8px; align-items: baseline; margin-top: auto">
+        <span class="px-score" style="font-size: 48px">{{ entree.indice.1 }}<small>/5</small></span>
+        <span class="px-muted" style="font-size: 15px">réponses communes</span>
       </div>
-    </article>
-    {% endif %}
-    {% endfor %}
-  </div>
-  <p class="a-up" style="margin: 28px 0 0; text-align: center; color: #A9B8D6; font-size: 17px">Qui cela peut-il bien être… ? <span class="a-blink">…</span></p>
-  {% else %}
-  <section class="a-up" style="border-radius: 28px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.10); padding: 48px; text-align: center">
-    <p style="margin: 0; color: #C9D5EC">Les indices apparaîtront très bientôt.</p>
-  </section>
+    </div>
+  </article>
   {% endif %}
-
-  <div style="text-align: center; margin-top: 36px">
-    <a href="{% url 'mini_jeu' %}" class="px-btn px-ghost btn-ghost btn-md">Le dé de la rencontre</a>
+  {% endfor %}
+</div>
+<p class="a-up" style="margin: 26px 0 0; text-align: center; color: var(--text-muted); font-size: 16px">Qui cela peut-il bien être… ? <span class="a-blink">…</span></p>
+{% else %}
+<section class="px-panel a-up" style="margin-top: 22px">
+  <div class="px-panel__body" style="text-align: center; padding-block: 48px">
+    <p class="px-sub" style="margin: 0 auto">Les indices apparaîtront très bientôt.</p>
   </div>
+</section>
+{% endif %}
 
-</main>
-
-<script src="{% static 'parrainage/js/common.js' %}"></script>
-</body>
-</html>
+<div style="text-align: center; margin-top: 32px">
+  <a href="{% url 'mini_jeu' %}" class="px-btn btn-outline btn-md">Le dé de la rencontre</a>
+</div>
+{% endblock %}

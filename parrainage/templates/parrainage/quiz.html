@@ -1,259 +1,307 @@
+{% extends 'parrainage/base_app.html' %}
 {% load static %}
-<!doctype html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#040917">
-<title>Le questionnaire — Parrainage MIAGE</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@400;500;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{% static 'parrainage/css/style.css' %}">
-<style>
-  .quiz-ligne { max-width: 760px; margin: 0 auto; }
-  .quiz-progression {
-    position: sticky; top: 86px; z-index: 20;
-    border-radius: 20px; padding: 16px 20px;
-    background: rgba(10,20,48,0.85); backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgba(255,255,255,0.10);
-    margin-bottom: 24px;
-  }
-  .quiz-progression .piste { height: 8px; background: rgba(255,255,255,0.10); border-radius: 999px; overflow: hidden; }
-  .quiz-progression .remplissage { height: 100%; width: 0%; background: #FFB547; border-radius: 999px; transition: width .4s cubic-bezier(.2,.8,.2,1); }
-  .quiz-progression .compteur { font-family: var(--font-mono); font-size: 13px; color: #C9D5EC; }
+{% block titre %}Le questionnaire — Parrainage MIAGE{% endblock %}
 
-  .question {
-    border-radius: 28px; padding: clamp(24px, 4vw, 40px);
-    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.10);
-    animation: px-pop .5s cubic-bezier(.2,.8,.2,1) both;
+{% block main_class %}px-main--etroit{% endblock %}
+
+{% block styles %}
+<style>
+  .quiz-progression {
+    position: sticky;
+    top: 88px;
+    z-index: 20;
+    margin-bottom: 20px;
+    background: var(--cream);
+    border: 2px solid var(--ink);
+    border-radius: 18px;
+    box-shadow: var(--shadow-sm);
+    padding: 14px 18px;
   }
+  .quiz-progression .piste {
+    height: 10px;
+    background: var(--cream-2);
+    border: 1.5px solid var(--ink);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .quiz-progression .remplissage {
+    height: 100%;
+    width: 0%;
+    background: var(--amber);
+    border-radius: 999px;
+    transition: width .4s cubic-bezier(.2,.8,.2,1);
+  }
+  .quiz-progression .compteur {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink2);
+  }
+
+  .question { animation: px-pop .5s cubic-bezier(.2,.8,.2,1) both; }
   .question[hidden] { display: none; }
-  .section-nom {
-    display: inline-block; padding: 6px 14px; border-radius: 999px;
-    background: #012F6B; color: #FFCF85;
-    font-family: var(--font-mono); font-size: 12px; font-weight: 700;
-    letter-spacing: .08em; text-transform: uppercase; margin-bottom: 16px;
-  }
-  .etiquette-facultatif {
-    display: inline-block; padding: 6px 12px; border-radius: 999px;
-    background: rgba(255,255,255,0.06); color: #A9B8D6;
-    font-family: var(--font-mono); font-size: 11px; font-weight: 700;
-    letter-spacing: .06em; text-transform: uppercase; margin: 0 0 16px 8px;
-  }
   .question h3 {
-    margin: 0 0 10px; font-family: var(--font-display); font-weight: 700;
-    font-size: clamp(22px, 3vw, 30px); line-height: 1.25; letter-spacing: -.02em;
+    margin: 14px 0 10px;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(21px, 2.8vw, 29px);
+    line-height: 1.15;
+    letter-spacing: -.02em;
+    color: var(--ink);
   }
-  .question .aide { color: #C9D5EC; font-size: 16px; margin: 0 0 22px; }
+  .question .aide { color: var(--ink2); font-size: 16px; margin: 0 0 20px; }
 
   .options { display: grid; gap: 10px; }
   .option {
-    display: flex; align-items: center; gap: 14px;
-    border: 1.5px solid rgba(255,255,255,0.16); border-radius: 18px;
-    padding: 14px 16px; cursor: pointer; margin: 0;
-    color: var(--text); font-weight: 500; font-size: 17px;
-    transition: border-color .2s ease, background-color .2s ease, transform .15s ease;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 0;
+    padding: 13px 15px;
+    background: #FFFFFF;
+    border: 2px solid var(--ink);
+    border-radius: 14px;
+    box-shadow: 2px 2px 0 rgba(5,8,15,.22);
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 16.5px;
+    cursor: pointer;
+    transition: transform .15s var(--spring), box-shadow .15s var(--spring), background-color .15s ease;
   }
-  .option:hover { border-color: #FFB547; transform: translateX(3px); }
+  .option:hover {
+    transform: translate(-1px, -2px);
+    box-shadow: 4px 4px 0 var(--ink);
+  }
   .option input[type="radio"], .option input[type="checkbox"] { position: absolute; opacity: 0; pointer-events: none; }
   .option .puce {
-    flex: 0 0 24px; height: 24px; border-radius: 50%;
-    border: 2px solid rgba(201,213,236,0.4); display: grid; place-items: center;
-    transition: border-color .2s ease, background .2s ease;
+    flex: 0 0 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid var(--ink);
+    display: grid;
+    place-items: center;
+    background: #FFFFFF;
+    transition: background-color .15s ease;
   }
-  .option .puce i { opacity: 0; font-size: 14px; color: #040917; transition: opacity .2s; font-style: normal; font-weight: 900; }
-  .option.choisie { border-color: #FFB547; background: rgba(255,181,71,0.10); }
-  .option.choisie .puce { border-color: #FFB547; background: #FFB547; }
+  .option .puce i { opacity: 0; font-size: 14px; color: var(--ink); font-style: normal; font-weight: 900; transition: opacity .15s; }
+  .option.choisie {
+    background: var(--amber);
+    transform: translate(1px, 1px);
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+  .option.choisie .puce { background: #FFFFFF; }
   .option.choisie .puce i { opacity: 1; }
-  .option.verrouillee { opacity: .4; cursor: not-allowed; }
+  .option.verrouillee { opacity: .45; cursor: not-allowed; transform: none; box-shadow: none; }
 
   .note-bloc { text-align: center; padding: 8px 0 0; }
-  .note-valeur { font-family: var(--font-display); font-size: 64px; font-weight: 900; color: #FFB547; line-height: 1; }
-  .note-valeur small { font-size: 20px; color: #A9B8D6; }
+  .note-valeur {
+    font-family: var(--font-display);
+    font-size: 58px;
+    font-weight: 900;
+    color: var(--blue-ink);
+    line-height: 1;
+  }
+  .note-valeur small { font-size: 20px; color: var(--mute); }
+  .note-bloc input[type="range"] { height: 30px; }
 
-  .quiz-navigation { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 20px; }
-  kbd {
-    background: #012F6B; color: #FFFFFF; border-radius: 8px; padding: 3px 8px;
-    font-family: var(--font-mono); font-size: 12px; border: 1px solid rgba(255,255,255,0.2);
+  .quiz-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 18px;
+  }
+  .px-panel kbd {
+    background: var(--ink);
+    color: var(--cream);
+    border-radius: 6px;
+    padding: 2px 7px;
+    font-family: var(--font-mono);
+    font-size: 12px;
   }
 
   .reponse-figee {
-    background: rgba(255,255,255,0.06); border-left: 4px solid #FFB547;
-    border-radius: 12px; padding: 12px 14px; font-weight: 600; color: #F2F5FB;
+    background: var(--highlight);
+    border-left: 5px solid var(--blue);
+    border-radius: 0 10px 10px 0;
+    padding: 10px 14px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  @media (max-width: 600px) {
+    .quiz-progression { top: 132px; }
   }
 </style>
-</head>
-<body>
+{% endblock %}
 
-<header style="position: sticky; top: 0; z-index: 30; padding: 14px 16px">
-  <nav aria-label="Navigation principale" style="max-width: 1240px; margin: 0 auto; padding: 8px 8px 8px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; background: rgba(10,20,48,0.7); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.10); border-radius: 999px">
-    <a href="{% url 'home' %}" class="px-link" style="display: flex; align-items: center; gap: 10px; color: #FFFFFF; text-decoration: none; font-family: var(--font-display); font-weight: 700; font-size: 15px; min-height: 44px">
-      <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><circle cx="12" cy="16" r="7" fill="none" stroke="#FFB547" stroke-width="2.6"/><circle cx="20" cy="16" r="7" fill="none" stroke="#5B9BFF" stroke-width="2.6"/></svg>
-      Parrainage MIAGE
-    </a>
-    <div style="display: flex; align-items: center; gap: 8px">
-      <a href="{% url 'dashboard' %}" class="px-link px-ghost" style="color: #C9D5EC; text-decoration: none; font-weight: 500; padding: 10px 16px; border-radius: 999px; min-height: 44px; display: inline-flex; align-items: center">Mon espace</a>
-      <form method="post" action="{% url 'logout' %}" style="margin: 0">
-        {% csrf_token %}
-        <button type="submit" class="px-btn px-ghost btn-ghost btn-sm" style="font-size: 15px">Déconnexion</button>
-      </form>
-    </div>
-  </nav>
-</header>
+{% block contenu %}
+{% if lecture_seule %}
 
-<main class="quiz-ligne" style="padding: 24px 20px 72px">
-{% include 'parrainage/_messages.html' %}
+<section class="px-panel a-up">
+  <div class="px-panel__bar">
+    <div class="os-dots"><i></i><i></i><i></i></div>
+    <span class="px-panel__file">~/questionnaire/mes-réponses.txt</span>
+    <span class="px-tag px-tag--blue" style="margin-left: auto">Lecture seule</span>
+  </div>
+  <div class="px-panel__body">
+    <span class="px-kicker">Archivé</span>
+    <h1 class="px-title" style="margin-top: 14px">Vos réponses</h1>
+    <p class="px-sub">
+      {% if verrouille %}Elles sont enregistrées et définitivement figées.{% else %}La période de réponse est terminée.{% endif %}
+    </p>
+  </div>
+</section>
 
-  {% if lecture_seule %}
-
-  <section class="a-up" style="position: relative; overflow: hidden; border-radius: 32px; background: #012F6B; border: 1px solid rgba(255,255,255,0.12); padding: clamp(28px, 4vw, 44px); margin-bottom: 24px">
-    <div aria-hidden="true" class="px-grain" style="position: absolute; inset: 0; opacity: 0.6; pointer-events: none"></div>
-    <div style="position: relative">
-      <h1 style="margin: 0 0 8px; font-family: var(--font-display); font-weight: 900; font-size: clamp(28px, 4vw, 42px)">Vos réponses</h1>
-      <p style="margin: 0; color: #DCE6F5">
-        {% if verrouille %}Elles sont enregistrées et définitivement figées.{% else %}La période de réponse est terminée.{% endif %}
-      </p>
-    </div>
-  </section>
-
-  <section class="a-up" style="border-radius: 28px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.10); padding: clamp(24px, 4vw, 40px)">
+<section class="px-panel a-up">
+  <div class="px-panel__bar">
+    <div class="os-dots"><i></i><i></i><i></i></div>
+    <span class="px-panel__file">réponses-25-questions.log</span>
+  </div>
+  <div class="px-panel__body">
     {% for question, field in form.paires %}
-    <div style="padding: 18px 0; {% if not forloop.last %}border-bottom: 1px solid rgba(255,255,255,0.08);{% endif %}">
+    <div style="padding: 16px 0; {% if not forloop.last %}border-bottom: 2px dashed var(--paper-line);{% endif %}">
       <div style="display: flex; gap: 14px">
-        <span style="flex: none; width: 32px; height: 32px; border-radius: 50%; background: #FFB547; color: #040917; display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-weight: 700; font-size: 14px">{{ forloop.counter }}</span>
-        <div>
-          <p style="margin: 0 0 4px; font-family: var(--font-mono); font-size: 12px; color: #A9B8D6; text-transform: uppercase; letter-spacing: .08em">{{ question.section }}</p>
-          <p style="margin: 0 0 10px; font-weight: 700; font-size: 17px">{{ question.texte }}</p>
+        <span style="flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--amber); color: var(--ink); border: 2px solid var(--ink); display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-weight: 700; font-size: 13px">{{ forloop.counter }}</span>
+        <div style="min-width: 0">
+          <p style="margin: 0 0 4px; font-family: var(--font-mono); font-size: 11px; color: var(--mute); text-transform: uppercase; letter-spacing: .08em">{{ question.section }}</p>
+          <p style="margin: 0 0 10px; font-weight: 700; font-size: 16.5px; color: var(--ink)">{{ question.texte }}</p>
           {% for choix in field %}
             {% if choix.data.selected %}<div class="reponse-figee">{{ choix.choice_label }}</div>{% endif %}
           {% empty %}
             {% if field.data %}<div class="reponse-figee">{{ field.data }}</div>{% endif %}
           {% endfor %}
-          {% if not field.data %}<div style="color: #A9B8D6; font-size: 15px">— sans réponse —</div>{% endif %}
+          {% if not field.data %}<div class="px-muted" style="font-size: 15px">— sans réponse —</div>{% endif %}
         </div>
       </div>
     </div>
     {% endfor %}
-  </section>
-
-  <div style="text-align: center; margin-top: 28px">
-    <a href="{% url 'dashboard' %}" class="px-btn px-ghost btn-ghost btn-md">Retour à mon espace</a>
   </div>
+</section>
 
-  {% else %}
+<div style="text-align: center; margin-top: 26px">
+  <a href="{% url 'dashboard' %}" class="px-btn btn-outline btn-md">Retour à mon espace</a>
+</div>
 
-  <section class="a-up" style="position: relative; overflow: hidden; border-radius: 32px; background: #012F6B; border: 1px solid rgba(255,255,255,0.12); padding: clamp(28px, 4vw, 44px); margin-bottom: 24px">
-    <div aria-hidden="true" class="px-grain" style="position: absolute; inset: 0; opacity: 0.6; pointer-events: none"></div>
-    <div style="position: relative">
-      <h1 style="margin: 0 0 8px; font-family: var(--font-display); font-weight: 900; font-size: clamp(28px, 4vw, 42px)">Le questionnaire de compatibilité</h1>
-      <p style="margin: 0; color: #DCE6F5">Réponds franchement — c'est comme ça qu'on trouve la personne qui te correspond vraiment.</p>
-    </div>
-  </section>
+{% else %}
 
-  <div class="quiz-progression">
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px">
-      <span class="compteur" data-compteur>Question 1 / {{ form.paires|length }}</span>
-      <span class="compteur" data-repondues>0 répondues</span>
-    </div>
-    <div class="piste"><div class="remplissage" data-remplissage></div></div>
+<section class="px-panel a-up">
+  <div class="px-panel__bar">
+    <div class="os-dots"><i></i><i></i><i></i></div>
+    <span class="px-panel__file">~/questionnaire/compatibilité.exe</span>
+    <span class="px-tag px-tag--mark" style="margin-left: auto">Une seule fois</span>
   </div>
-
-  {% if form.errors %}
-  <div role="alert" class="a-shake" style="display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 16px; background: rgba(255,107,107,0.10); border: 1px solid rgba(255,107,107,0.5); color: #FFC9C9; margin-bottom: 20px">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF8A8A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
-    <span><strong style="color: #FFFFFF">Il manque des réponses.</strong> Les questions incomplètes sont signalées ci-dessous.</span>
+  <div class="px-panel__body">
+    <span class="px-kicker">25 questions</span>
+    <h1 class="px-title" style="margin-top: 14px">Le questionnaire de compatibilité</h1>
+    <p class="px-sub">Réponds franchement — c'est comme ça qu'on trouve la personne qui te correspond vraiment.</p>
   </div>
-  {% endif %}
+</section>
 
-  <form method="post" novalidate id="formulaire-quiz">
-    {% csrf_token %}
+<div class="quiz-progression">
+  <div class="px-row px-row--between" style="margin-bottom: 8px; gap: 8px">
+    <span class="compteur" data-compteur>Question 1 / {{ form.paires|length }}</span>
+    <span class="compteur" data-repondues>0 répondues</span>
+  </div>
+  <div class="piste"><div class="remplissage" data-remplissage></div></div>
+</div>
 
-    {% for question, field in form.paires %}
-    <section class="question" data-code="{{ question.code }}"
-             data-type="{{ question.type }}"
-             data-facultatif="{% if question.facultatif %}1{% else %}0{% endif %}"
-             {% if not forloop.first %}hidden{% endif %}>
+{% if form.errors %}
+<div role="alert" class="a-shake px-note px-note--ambre" style="margin-bottom: 18px">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#05080F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+  <span><strong>Il manque des réponses.</strong> Les questions incomplètes sont signalées ci-dessous.</span>
+</div>
+{% endif %}
 
-        <span class="section-nom">{{ question.section }}</span>
-        {% if question.facultatif %}
-        <span class="etiquette-facultatif">facultatif — tu peux passer</span>
-        {% endif %}
+<form method="post" novalidate id="formulaire-quiz">
+  {% csrf_token %}
 
-        <h3>{{ question.texte }}</h3>
-        {% if question.aide %}<p class="aide">{{ question.aide }}</p>{% endif %}
-
-        {% if question.type == 'choix' %}
-            <div class="options">
-                {% for choix in field %}
-                <label class="option" for="{{ choix.id_for_label }}">
-                    {{ choix.tag }}
-                    <span class="puce"><i>✓</i></span>
-                    <span>{{ choix.choice_label }}</span>
-                </label>
-                {% endfor %}
-            </div>
-
-        {% elif question.type == 'multi' %}
-            <div class="options">
-                {% for choix in field %}
-                <label class="option option-multi" for="{{ choix.id_for_label }}">
-                    {{ choix.tag }}
-                    <span class="puce"><i>✓</i></span>
-                    <span>{{ choix.choice_label }}</span>
-                </label>
-                {% endfor %}
-            </div>
-            {% if question.max_choix %}
-            <p style="color: #A9B8D6; font-size: 14px; margin: 12px 0 0"
-               data-max="{{ question.max_choix }}">
-                Maximum {{ question.max_choix }} choix.
-            </p>
-            {% endif %}
-
-        {% elif question.type == 'echelle' %}
-            <div class="note-bloc">
-                <div class="note-valeur"><span data-note-valeur>{{ field.value|default:5 }}</span><small>/10</small></div>
-                <div style="padding: 0 8px; margin-top: 20px">{{ field }}</div>
-                <div style="display: flex; justify-content: space-between; color: #A9B8D6; font-size: 14px; padding: 0 8px">
-                    <span>Pas du tout</span><span>À fond</span>
-                </div>
-            </div>
-
-        {% else %}
-            {{ field }}
-        {% endif %}
-
-        {% if field.errors %}
-        <div style="color: #FF8A8A; font-size: 14px; margin-top: 10px">{{ field.errors|striptags }}</div>
-        {% endif %}
-    </section>
-    {% endfor %}
-
-    <div class="quiz-navigation">
-        <button type="button" class="px-btn px-ghost btn-ghost btn-md" data-precedent>Précédent</button>
-        <span style="color: #A9B8D6; font-size: 13px" data-indice-clavier>
-            Astuce : tape <kbd>1</kbd>…<kbd>6</kbd> pour choisir
-        </span>
-        <button type="button" class="px-btn btn-primary btn-md" data-suivant>Suivant
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+  {% for question, field in form.paires %}
+  <section class="px-panel question" data-code="{{ question.code }}"
+           data-type="{{ question.type }}"
+           data-facultatif="{% if question.facultatif %}1{% else %}0{% endif %}"
+           {% if not forloop.first %}hidden{% endif %}>
+    <div class="px-panel__bar">
+      <div class="os-dots"><i></i><i></i><i></i></div>
+      <span class="px-panel__file">{{ question.section|slugify }}.question</span>
+      <span class="px-tag" style="margin-left: auto">Q{{ forloop.counter }}/{{ form.paires|length }}</span>
     </div>
+    <div class="px-panel__body">
+      {% if question.facultatif %}<span class="px-tag px-tag--ghost">Facultatif</span>{% endif %}
 
-    <div style="text-align: center; margin-top: 24px" data-zone-fin hidden>
-        <div role="alert" style="display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 16px; background: rgba(255,181,71,0.10); border: 1px solid rgba(255,181,71,0.5); color: #FFCF85; text-align: left; margin-bottom: 20px">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFB547" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
-          <span><strong style="color: #FFFFFF">Dernière étape.</strong> Une fois validées, tes réponses <strong style="color: #FFFFFF">ne pourront plus être modifiées</strong>.</span>
+      <h3>{{ question.texte }}</h3>
+      {% if question.aide %}<p class="aide">{{ question.aide }}</p>{% endif %}
+
+      {% if question.type == 'choix' %}
+        <div class="options">
+          {% for choix in field %}
+          <label class="option" for="{{ choix.id_for_label }}">
+            {{ choix.tag }}
+            <span class="puce"><i>✓</i></span>
+            <span>{{ choix.choice_label }}</span>
+          </label>
+          {% endfor %}
         </div>
-        <button type="submit" class="px-btn btn-primary btn-lg">Valider mes réponses
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+
+      {% elif question.type == 'multi' %}
+        <div class="options">
+          {% for choix in field %}
+          <label class="option option-multi" for="{{ choix.id_for_label }}">
+            {{ choix.tag }}
+            <span class="puce"><i>✓</i></span>
+            <span>{{ choix.choice_label }}</span>
+          </label>
+          {% endfor %}
+        </div>
+        {% if question.max_choix %}
+        <p class="px-muted" style="font-size: 13.5px; margin: 12px 0 0" data-max="{{ question.max_choix }}">
+          Maximum {{ question.max_choix }} choix.
+        </p>
+        {% endif %}
+
+      {% elif question.type == 'echelle' %}
+        <div class="note-bloc">
+          <div class="note-valeur"><span data-note-valeur>{{ field.value|default:5 }}</span><small>/10</small></div>
+          <div style="padding: 0 8px; margin-top: 16px">{{ field }}</div>
+          <div class="px-row px-row--between" style="color: var(--mute); font-size: 13.5px; padding: 0 8px">
+            <span>Pas du tout</span><span>À fond</span>
+          </div>
+        </div>
+
+      {% else %}
+        {{ field }}
+      {% endif %}
+
+      {% if field.errors %}
+      <div class="field-msg is-error" data-erreur style="margin-top: 10px">{{ field.errors|striptags }}</div>
+      {% endif %}
     </div>
-  </form>
-  {% endif %}
+  </section>
+  {% endfor %}
 
-</main>
+  <div class="quiz-navigation">
+    <button type="button" class="px-btn btn-outline btn-md" data-precedent>Précédent</button>
+    <span class="px-mono" style="color: var(--text-dim); font-size: 12.5px" data-indice-clavier>
+      Astuce : tape <kbd>1</kbd>…<kbd>6</kbd> pour choisir
+    </span>
+    <button type="button" class="px-btn btn-primary btn-md" data-suivant>Suivant
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+  </div>
 
-<script src="{% static 'parrainage/js/common.js' %}"></script>
+  <div style="text-align: center; margin-top: 22px" data-zone-fin hidden>
+    <div role="alert" class="px-note px-note--ambre" style="text-align: left; margin-bottom: 18px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#05080F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
+      <span><strong>Dernière étape.</strong> Une fois validées, tes réponses <strong>ne pourront plus être modifiées</strong>.</span>
+    </div>
+    <button type="submit" class="px-btn btn-primary btn-lg">Valider mes réponses
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+  </div>
+</form>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
 {% if not lecture_seule %}
 <script>
 (function () {
@@ -434,12 +482,11 @@
         }
     });
 
-    const enErreur = questions.find(s => s.querySelector('[style*="FF8A8A"]'));
+    const enErreur = questions.find(s => s.querySelector('[data-erreur]'));
     rafraichirOptions();
     rafraichirProgression();
     afficher(enErreur ? questions.indexOf(enErreur) : 0);
 })();
 </script>
 {% endif %}
-</body>
-</html>
+{% endblock %}

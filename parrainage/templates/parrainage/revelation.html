@@ -1,112 +1,207 @@
+{% extends 'parrainage/base_app.html' %}
 {% load static %}
-<!doctype html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#040917">
-<title>La révélation — Parrainage MIAGE</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@400;500;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{% static 'parrainage/css/style.css' %}">
+{% block titre %}La révélation — Parrainage MIAGE{% endblock %}
+
+{% block nav %}{% endblock %}
+{% block pied %}{% endblock %}
+{% block main_class %}px-main--plein{% endblock %}
+
+{% block styles %}
 <style>
-  body { overflow-x: hidden; }
-  .scene {
-    position: relative; min-height: 80vh; display: flex; flex-direction: column;
-    justify-content: center; align-items: center; text-align: center; padding: 24px;
-  }
   .barre-projection {
-    position: sticky; top: 0; z-index: 1040; background: #012F6B; color: #fff;
-    padding: 10px 20px; display: flex; justify-content: space-between; align-items: center;
-    font-family: var(--font-mono); font-size: 14px; border-bottom: 3px solid #FFB547;
+    position: sticky;
+    top: 0;
+    z-index: 1040;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin: 14px 16px 0;
+    padding: 10px 18px;
+    background: var(--cream);
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    box-shadow: var(--shadow-sm);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
   }
-  .carte-scene {
-    width: min(940px, 95vw); border-radius: 28px; background: rgba(255,255,255,0.04);
-    border: 1px solid rgba(255,255,255,0.12); border-top: 6px solid #FFB547; overflow: hidden;
-    animation: px-pop .55s cubic-bezier(.2,.8,.2,1) both;
+  .rev-scene {
+    position: relative;
+    min-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: clamp(28px, 5vw, 64px) 20px 110px;
   }
+  .carte-scene { width: min(940px, 95vw); animation: px-pop .55s cubic-bezier(.2,.8,.2,1) both; }
   .carte-scene.revient { animation: px-up .45s cubic-bezier(.2,.8,.2,1) both; }
-  .scene-parrain { background: #012F6B; color: #fff; padding: 40px 24px 32px; position: relative; overflow: hidden; }
+  .scene-parrain {
+    position: relative;
+    overflow: hidden;
+    background: var(--navy);
+    color: #FFFFFF;
+    padding: 36px 24px 30px;
+    border-bottom: 2px solid var(--ink);
+    border-radius: 0;
+  }
   .scene-parrain::after {
-    content: ''; position: absolute; width: 320px; height: 320px; right: -130px; top: -150px;
-    border-radius: 50%; background: radial-gradient(circle, rgba(255,181,71,.30), transparent 70%); pointer-events: none;
+    content: '';
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    right: -130px;
+    top: -150px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,181,71,.30), transparent 70%);
+    pointer-events: none;
   }
   .etiquette-parrain {
-    font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #FFCF85; font-weight: 800;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--amber);
+    font-weight: 700;
   }
   .nom-principal {
-    font-family: var(--font-display); font-size: clamp(28px, 4.6vw, 52px); font-weight: 900;
-    margin: 8px 0 0; line-height: 1.05;
+    font-family: var(--font-display);
+    font-size: clamp(28px, 4.6vw, 50px);
+    font-weight: 900;
+    margin: 8px 0 0;
+    line-height: 1.02;
+    letter-spacing: -.03em;
   }
   .portrait {
-    width: clamp(100px, 18vw, 160px); height: clamp(100px, 18vw, 160px); border-radius: 50%;
-    object-fit: cover; border: 5px solid #FFB547; box-shadow: 0 0 50px rgba(255,181,71,.4); background: #0A1838;
+    width: clamp(100px, 18vw, 158px);
+    height: clamp(100px, 18vw, 158px);
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--amber);
+    box-shadow: 0 0 50px rgba(255,181,71,.4);
+    background: #0A1838;
   }
   .portrait-vide {
-    display: grid; place-items: center; background: #FFB547; color: #040917;
-    font-family: var(--font-display); font-weight: 900; font-size: clamp(34px, 5vw, 52px);
+    display: grid;
+    place-items: center;
+    background: var(--amber);
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(34px, 5vw, 50px);
   }
-  .scene-filleul { padding: 28px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .scene-filleul {
+    padding: 22px 28px;
+    border-bottom: 2px dashed var(--paper-line);
+    color: var(--ink);
+  }
   .scene-filleul:last-of-type { border-bottom: none; }
-  .fleche { font-size: 28px; color: #FFB547; line-height: 1; font-weight: 800; }
+  .fleche { font-size: 26px; color: var(--blue-ink); line-height: 1; font-weight: 900; }
   .score-scene {
-    font-family: var(--font-display); font-size: clamp(40px, 7vw, 72px); font-weight: 900;
-    color: #FFB547; line-height: 1; font-variant-numeric: tabular-nums; text-shadow: 0 0 40px rgba(255,181,71,.5);
+    font-family: var(--font-display);
+    font-size: clamp(40px, 7vw, 68px);
+    font-weight: 900;
+    color: var(--blue-ink);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
   }
-  .jauge { height: 10px; border-radius: 999px; background: rgba(255,255,255,0.10); overflow: hidden; margin-top: 12px; }
-  .jauge > div { height: 100%; width: 0; background: #FFB547; border-radius: 999px; transition: width .9s cubic-bezier(.22,.61,.36,1); }
+  .jauge {
+    height: 12px;
+    border-radius: 999px;
+    background: var(--cream-2);
+    border: 1.5px solid var(--ink);
+    overflow: hidden;
+    margin-top: 12px;
+  }
+  .jauge > div {
+    height: 100%;
+    width: 0;
+    background: var(--amber);
+    border-radius: 999px;
+    transition: width .9s cubic-bezier(.22,.61,.36,1);
+  }
   .mot-binome {
-    background: rgba(255,181,71,0.07); border-left: 4px solid #FFB547; border-radius: 12px;
-    padding: 14px 16px; font-style: italic; color: #DCE6F5; text-align: left;
+    background: var(--highlight);
+    border-left: 5px solid var(--blue);
+    border-radius: 0 12px 12px 0;
+    padding: 14px 16px;
+    font-style: italic;
+    color: var(--ink);
+    text-align: left;
   }
   .commandes {
-    position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 1050;
-    display: flex; gap: 8px; align-items: center; background: rgba(10,20,48,0.92);
-    border: 1px solid rgba(255,255,255,0.12); border-radius: 999px; padding: 8px 10px;
-    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    position: fixed;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1050;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    background: var(--cream);
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    padding: 8px 10px;
+    box-shadow: var(--shadow-sm);
   }
-  kbd {
-    background: #012F6B; color: #fff; border-radius: 8px; padding: 3px 8px;
-    font-family: var(--font-mono); font-size: 12px;
+  .commandes kbd, .rev-scene kbd {
+    background: var(--ink);
+    color: var(--cream);
+    border-radius: 6px;
+    padding: 2px 7px;
+    font-family: var(--font-mono);
+    font-size: 12px;
   }
   .final-titre {
-    font-family: var(--font-display); font-size: clamp(32px, 6vw, 60px); font-weight: 900;
-    color: #F2F5FB;
+    font-family: var(--font-display);
+    font-size: clamp(32px, 6vw, 58px);
+    font-weight: 900;
+    letter-spacing: -.03em;
+    color: #FFFFFF;
+    line-height: .98;
   }
   @media print {
-    .commandes, .barre-projection { display: none !important; }
-    body { background: #fff; }
+    .commandes, .barre-projection, .px-scene { display: none !important; }
+    body, .page-app { background: #fff; }
   }
 </style>
-</head>
-<body>
+{% endblock %}
 
+{% block contenu %}
 <div class="barre-projection no-print">
   <span>⭐ Révélation</span>
   <span data-avancement>— / {{ groupes|length }}</span>
 </div>
 
-<div class="scene" id="scene">
+<div class="rev-scene" id="scene">
 
   {# ---------------- Écran d'accueil ---------------- #}
   <div id="accueil">
-    <div class="a-pop" style="font-size: 72px">🎉</div>
+    <div class="a-pop" style="font-size: 68px">🎉</div>
     <p class="etiquette-parrain" style="margin: 18px 0 10px">Parrainage MIAGE · L1 × L3</p>
     <h1 class="final-titre" style="margin: 0 0 20px">La grande révélation</h1>
-    <p style="color: #C9D5EC; font-size: 19px; margin: 0 0 28px">
+    <p style="color: var(--text-muted); font-size: 19px; margin: 0 0 28px">
       {{ stats.l1_places }} binôme{{ stats.l1_places|pluralize }} à découvrir
     </p>
     <button class="px-btn btn-primary btn-lg" id="btn-commencer">Commencer
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
-    <p style="color: #A9B8D6; font-size: 14px; margin: 28px 0 0">
+    <p style="color: var(--text-dim); font-size: 13.5px; margin: 28px 0 0">
       Barre <kbd>espace</kbd> ou clic pour avancer · <kbd>←</kbd> pour revenir
     </p>
   </div>
 
   {# ---------------- Les cartes, une par une ---------------- #}
   {% for groupe in groupes %}
-  <div class="carte-scene" data-bloc="{{ forloop.counter0 }}" hidden>
+  <section class="px-panel carte-scene" data-bloc="{{ forloop.counter0 }}" hidden>
+    <div class="px-panel__bar">
+      <div class="os-dots"><i></i><i></i><i></i></div>
+      <span class="px-panel__file">binôme-{{ forloop.counter|stringformat:"02d" }}.txt</span>
+      <span class="px-tag px-tag--blue" style="margin-left: auto">{{ groupe.score_moyen }}/100</span>
+    </div>
+
     <div class="scene-parrain">
       {% if groupe.l3.a_une_photo %}
         <img src="{{ groupe.l3.photo.url }}" alt="" class="portrait" style="margin-bottom: 16px">
@@ -115,14 +210,14 @@
       {% endif %}
       <div class="etiquette-parrain">Parrain / Marraine</div>
       <h2 class="nom-principal">{{ groupe.l3.prenom }} {{ groupe.l3.nom }}</h2>
-      <div style="margin-top: 8px; color: rgba(255,255,255,.75); font-size: 15px">
+      <div style="margin-top: 8px; color: rgba(255,255,255,.78); font-size: 15px">
         {{ groupe.l3.groupe|default:groupe.l3.niveau }}
       </div>
     </div>
 
-    <div class="scene-filleul">
-      <div class="fleche" style="margin-bottom: 12px">↓</div>
-      <div class="etiquette-parrain" style="color: #C9D5EC">
+    <div class="scene-filleul" style="text-align: center">
+      <div class="fleche" style="margin-bottom: 10px">↓</div>
+      <div class="etiquette-parrain" style="color: var(--blue-ink)">
         Accompagne {{ groupe.nb_filleuls }} filleul{{ groupe.nb_filleuls|pluralize }}
       </div>
     </div>
@@ -136,9 +231,9 @@
           <div class="portrait portrait-vide" style="width: 92px; height: 92px; font-size: 26px; border-width: 4px">{{ f.l1.initiales }}</div>
         {% endif %}
         <div style="text-align: left">
-          <div class="etiquette-parrain" style="color: #C9D5EC">Filleul / Filleule</div>
+          <div class="etiquette-parrain" style="color: var(--blue-ink)">Filleul / Filleule</div>
           <h3 class="nom-principal" style="font-size: clamp(22px, 3vw, 32px)">{{ f.l1.prenom }} {{ f.l1.nom }}</h3>
-          <div style="color: #A9B8D6; font-size: 14px; margin-top: 4px">{{ f.l1.groupe|default:f.l1.niveau }}</div>
+          <div style="color: var(--mute); font-size: 14px; margin-top: 4px">{{ f.l1.groupe|default:f.l1.niveau }}</div>
         </div>
       </div>
     </div>
@@ -146,42 +241,43 @@
 
     {% if groupe.message %}
     <div class="scene-filleul">
-      <div class="etiquette-parrain" style="color: #C9D5EC; margin-bottom: 10px">💌 Son message, écrit avant de te connaître</div>
+      <div class="etiquette-parrain" style="color: var(--blue-ink); margin-bottom: 10px">💌 Son message, écrit avant de te connaître</div>
       <p class="mot-binome" style="margin: 0">« {{ groupe.message }} »</p>
     </div>
     {% endif %}
 
-    <div class="scene-filleul">
-      <div class="etiquette-parrain" style="color: #C9D5EC; margin-bottom: 6px">Score de compatibilité</div>
-      <div class="score-scene">{{ groupe.score_moyen }}<span style="font-size: 22px; color: #A9B8D6">/100</span></div>
+    <div class="scene-filleul" style="text-align: center">
+      <div class="etiquette-parrain" style="color: var(--blue-ink); margin-bottom: 6px">Score de compatibilité</div>
+      <div class="score-scene">{{ groupe.score_moyen }}<span style="font-size: 20px; color: var(--mute)">/100</span></div>
       <div class="jauge" style="max-width: 420px; margin-left: auto; margin-right: auto;">
         <div data-jauge="{{ groupe.score_moyen }}"></div>
       </div>
     </div>
-  </div>
+  </section>
   {% endfor %}
 
   {# ---------------- Écran final ---------------- #}
   <div id="final" hidden>
-    <div class="a-pop" style="font-size: 72px">💛</div>
+    <div class="a-pop" style="font-size: 68px">💛</div>
     <h1 class="final-titre" style="margin: 20px 0">Belle route à tous les binômes !</h1>
-    <p style="color: #C9D5EC; font-size: 19px; margin: 0 0 28px">
+    <p style="color: var(--text-muted); font-size: 19px; margin: 0 0 28px">
       {{ stats.l1_places }} binôme{{ stats.l1_places|pluralize }} formé{{ stats.l1_places|pluralize }} cette année.
     </p>
-    <button class="px-btn px-ghost btn-ghost btn-md" id="btn-revoir">Revoir depuis le début</button>
+    <button class="px-btn btn-outline btn-md" id="btn-revoir">Revoir depuis le début</button>
   </div>
 </div>
 
 {# ---------------- Commandes ---------------- #}
 <div class="commandes no-print" id="commandes" hidden>
-  <button class="px-btn px-ghost btn-ghost btn-sm" id="btn-precedent">Précédent</button>
-  <span style="color: #A9B8D6; font-size: 13px; padding: 0 6px"><kbd>espace</kbd> suivant</span>
+  <button class="px-btn btn-outline btn-sm" id="btn-precedent">Précédent</button>
+  <span style="color: var(--mute); font-size: 12.5px; padding: 0 6px"><kbd>espace</kbd> suivant</span>
   <button class="px-btn btn-primary btn-sm" id="btn-suivant">Suivant
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
-  <button class="px-btn px-ghost btn-ghost btn-sm" id="btn-plein-ecran" title="Plein écran" style="padding: 10px 14px">⛶</button>
+  <button class="px-btn btn-outline btn-sm" id="btn-plein-ecran" title="Plein écran" style="padding: 10px 14px">⛶</button>
 </div>
+{% endblock %}
 
-<script src="{% static 'parrainage/js/common.js' %}"></script>
+{% block scripts %}
 <script>
 (function () {
     const accueil = document.getElementById('accueil');
@@ -282,5 +378,4 @@
     afficher(-1);
 })();
 </script>
-</body>
-</html>
+{% endblock %}
