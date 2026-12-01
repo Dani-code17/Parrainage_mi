@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{% static 'parrainage/css/style.css' %}?v=2026-12-01d">
+<link rel="stylesheet" href="{% static 'parrainage/css/style.css' %}?v={{ v_statique }}">
 </head>
 <body>
 
@@ -370,8 +370,8 @@
   </a>
 </nav>
 
-<script src="{% static 'parrainage/js/common.js' %}"></script>
-<script src="{% static 'parrainage/js/landing.js' %}"></script>
+<script src="{% static 'parrainage/js/common.js' %}?v={{ v_statique }}"></script>
+<script src="{% static 'parrainage/js/landing.js' %}?v={{ v_statique }}"></script>
 <script>
 /* =========================================================
    Décor néo-brutaliste : parallaxe + stickers déplaçables

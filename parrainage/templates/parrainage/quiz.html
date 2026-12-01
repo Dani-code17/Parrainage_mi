@@ -171,12 +171,25 @@
         <div style="min-width: 0">
           <p style="margin: 0 0 4px; font-family: var(--font-mono); font-size: 11px; color: var(--mute); text-transform: uppercase; letter-spacing: .08em">{{ question.section }}</p>
           <p style="margin: 0 0 10px; font-weight: 700; font-size: 16.5px; color: var(--ink)">{{ question.texte }}</p>
-          {% for choix in field %}
-            {% if choix.data.selected %}<div class="reponse-figee">{{ choix.choice_label }}</div>{% endif %}
-          {% empty %}
-            {% if field.data %}<div class="reponse-figee">{{ field.data }}</div>{% endif %}
-          {% endfor %}
-          {% if not field.data %}<div class="px-muted" style="font-size: 15px">— sans réponse —</div>{% endif %}
+          {% if question.type == 'multi' %}
+            {# Choix multiples : on n'affiche que les cases cochées #}
+            {% for choix in field %}
+              {% if choix.data.value in field.value %}<div class="reponse-figee">{{ choix.choice_label }}</div>{% endif %}
+            {% endfor %}
+            {% if not field.value %}<div class="px-muted" style="font-size: 15px">— sans réponse —</div>{% endif %}
+
+          {% elif question.type == 'choix' %}
+            {# Choix unique : l'option retenue est celle qui correspond à la valeur #}
+            {% for choix in field %}
+              {% if choix.data.value|stringformat:'s' == field.value|stringformat:'s' %}<div class="reponse-figee">{{ choix.choice_label }}</div>{% endif %}
+            {% endfor %}
+            {% if not field.value %}<div class="px-muted" style="font-size: 15px">— sans réponse —</div>{% endif %}
+
+          {% else %}
+            {# Note de 0 à 10, ou réponse libre #}
+            {% if field.value %}<div class="reponse-figee">{{ field.value }}{% if question.type == 'echelle' %}/10{% endif %}</div>
+            {% else %}<div class="px-muted" style="font-size: 15px">— sans réponse —</div>{% endif %}
+          {% endif %}
         </div>
       </div>
     </div>

@@ -150,15 +150,30 @@ gunicorn config.wsgi:application --config gunicorn.conf.py
 
 ## Charte graphique
 
-Toutes les couleurs sont centralisées en haut de `templates/base.html` :
+Les couleurs et les formes sont centralisées en haut de
+`parrainage/static/parrainage/css/style.css` (bloc `:root`).
 
-```css
-:root {
-    --marine: #12305c;   /* bleu marine */
-    --jaune:  #ffc72c;   /* jaune */
-    --blanc:  #ffffff;
-}
+### Version des fichiers statiques (cache-busting)
+
+Nginx met les statiques en cache **30 jours**. Sans version, les visiteurs
+gardent l'ancien CSS ou JavaScript après une mise à jour.
+
+La version est définie **à un seul endroit** :
+
+```python
+# parrainage/context_processors.py
+VERSION_STATIQUE = '2026-12-01e'
 ```
+
+Les templates l'utilisent automatiquement :
+
+```django
+<link rel="stylesheet" href="{% static 'parrainage/css/style.css' %}?v={{ v_statique }}">
+<script src="{% static 'parrainage/js/landing.js' %}?v={{ v_statique }}"></script>
+```
+
+> ⚠️ **Incrémentez `VERSION_STATIQUE` à chaque modification du CSS ou d'un
+> fichier `.js`.** C'est la seule chose à changer : tous les templates suivent.
 
 ---
 
